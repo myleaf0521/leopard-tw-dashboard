@@ -14,8 +14,8 @@ from email.mime.text import MIMEText
 from email.mime.base import MIMEBase
 from email import encoders
 
-GMAIL_USER = os.environ.get("GMAIL_USER", "").strip()
-GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "").strip()
+GMAIL_USER = "".join(os.environ.get("GMAIL_USER", "").split())
+GMAIL_APP_PASSWORD = "".join(os.environ.get("GMAIL_APP_PASSWORD", "").split())
 MAIL_TO = os.environ.get("MAIL_TO", "").strip() or GMAIL_USER
 DASHBOARD_URL = os.environ.get(
     "DASHBOARD_URL",
@@ -124,10 +124,12 @@ def main():
         part.add_header("Content-Disposition", f'attachment; filename="leopard_diff_{today_str}.csv"')
         msg.attach(part)
 
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+    with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as server:
+        server.ehlo()
+        server.starttls()
+        server.ehlo()
         server.login(GMAIL_USER, GMAIL_APP_PASSWORD)
         server.sendmail(GMAIL_USER, [m.strip() for m in MAIL_TO.split(",")], msg.as_string())
-
     print(f"[OK] 已成功寄出日報至 {MAIL_TO}（主旨：{subject}）")
 
 
