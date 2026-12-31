@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-31 08:02",
+  "verified_at": "2026-12-31 08:22",
   "overall_status": "PASS",
   "passed_count": 6,
   "total_tests": 6,
@@ -55,7 +55,7 @@
   ],
   "market_coverage": {
     "available": true,
-    "updated_at": "2026-12-31 08:02",
+    "updated_at": "2026-12-31 08:22",
     "total_stocks": 2002,
     "twse_count": 1096,
     "tpex_count": 906,
