@@ -64,3 +64,10 @@ jobs:
           git add data/ docs/data/
           git diff --staged --quiet || git commit -m "chore: 全市場台股資料與驗證報告自動更新 ($(date +'%Y-%m-%d'))"
           git push
+
+      - name: 6. 寄送每日 Kn 達標與紅燈異動 Gmail 日報
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python scripts/send_email.py
