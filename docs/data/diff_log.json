@@ -1,7 +1,431 @@
 {
-  "generated_at": "2026-12-31 06:56",
-  "prev_snapshot_at": "首次執行（無前期快照）",
-  "curr_snapshot_at": "2026-12-31 06:56",
-  "total_changes": 0,
-  "changes": []
+  "generated_at": "2026-12-31 07:39",
+  "prev_snapshot_at": "2026-12-31 06:56",
+  "curr_snapshot_at": "2026-12-31 07:39",
+  "total_changes": 47,
+  "changes": [
+    {
+      "code": "1531",
+      "name": "高林股",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1533",
+      "name": "車王電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1536",
+      "name": "和大",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1538",
+      "name": "正峰",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 4",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1540",
+      "name": "喬福",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1541",
+      "name": "錩泰",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1563",
+      "name": "巧新",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1582",
+      "name": "信錦",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1583",
+      "name": "程泰",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1603",
+      "name": "華電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1604",
+      "name": "聲寶",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 3 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1605",
+      "name": "華新",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1608",
+      "name": "華榮",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1609",
+      "name": "大亞",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1611",
+      "name": "中電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1612",
+      "name": "宏泰",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1616",
+      "name": "億泰",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1617",
+      "name": "榮星",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1618",
+      "name": "合機",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1623",
+      "name": "大東電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1626",
+      "name": "艾美特-KY",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 5",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1710",
+      "name": "東聯",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1711",
+      "name": "永光",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1713",
+      "name": "國化",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1718",
+      "name": "中纖",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1725",
+      "name": "元禎",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1726",
+      "name": "永記",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1727",
+      "name": "中華化",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1733",
+      "name": "五鼎",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1736",
+      "name": "喬山",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1760",
+      "name": "寶齡富錦",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1762",
+      "name": "中化生",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1776",
+      "name": "展宇",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1789",
+      "name": "神隆",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1795",
+      "name": "美時",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1802",
+      "name": "台玻",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1805",
+      "name": "寶徠",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1806",
+      "name": "冠軍",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1809",
+      "name": "中釉",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1810",
+      "name": "和成",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1903",
+      "name": "士紙",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1904",
+      "name": "正隆",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1905",
+      "name": "華紙",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 4",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1906",
+      "name": "寶隆",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1907",
+      "name": "永豐餘",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "1909",
+      "name": "榮成",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2007",
+      "name": "燁興",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 4",
+      "note": "惡化（新增紅燈）"
+    }
+  ]
 }
