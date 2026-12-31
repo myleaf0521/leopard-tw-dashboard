@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>獵豹財務長投資邏輯 — 全市場台股排雷與估值儀表板</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --card2: #263349; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8;
+      --green: #22c55e; --yellow: #eab308; --red: #ef4444; --na: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); border-bottom: 1px solid var(--border); padding: 14px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.2rem; color: #fff; }
+    header .meta { font-size: 0.82rem; color: var(--muted); }
+    .tabs { display: flex; gap: 6px; padding: 10px 20px; background: #131c31; border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .tab-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 700; }
+    main { max-width: 1440px; margin: 0 auto; padding: 16px 20px 40px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .card h2, .card h3 { margin: 0 0 12px; font-size: 1.05rem; color: #e2e8f0; }
+    .grid { display: grid; gap: 12px; }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    input[type="number"], input[type="text"], select, textarea {
+      width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 7px 10px; font-size: 0.88rem;
+    }
+    .btn { background: var(--accent); color: #0f172a; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.86rem; }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .toggle-box { display: inline-flex; align-items: center; gap: 8px; background: #0f172a; border: 1px solid var(--accent); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 600; color: #e0f2fe; }
+    .toggle-box input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+    th { background: #162033; color: var(--muted); cursor: pointer; position: sticky; top: 0; }
+    tr:hover td { background: rgba(56, 189, 248, 0.08); }
+    .table-wrap { overflow-x: auto; max-height: 540px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .b-green { background: rgba(34,197,94,0.18); color: #4ade80; }
+    .b-yellow { background: rgba(234,179,8,0.2); color: #facc15; }
+    .b-red { background: rgba(239,68,68,0.2); color: #f87171; }
+    .b-na { background: rgba(100,116,139,0.25); color: #cbd5e1; }
+    .b-blue { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+    .kpi { background: var(--card2); border-radius: 10px; padding: 12px; }
+    .kpi .k-label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .k-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+    .pagination { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 10px; font-size: 0.85rem; }
+    .link-btn { color: var(--accent); text-decoration: none; font-weight: 700; cursor: pointer; }
+    .notice { background: rgba(56,189,248,0.1); border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🐆 獵豹財務長投資邏輯 — 全市場台股排雷與估值儀表板</h1>
+      <div class="meta" id="headerMeta">資料載入中...</div>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <span class="badge b-blue" id="dataSourceBadge">模式偵測中</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="screener">一、全市場自訂條件篩選</button>
+    <button class="tab-btn" data-tab="checkup">二、個股排雷健檢總表</button>
+    <button class="tab-btn" data-tab="kn">三、Kn 估值試算器</button>
+    <button class="tab-btn" data-tab="verify">四、雙重自行驗證中心</button>
+  </nav>
+
+  <main>
+    <!-- 模組一：全市場自訂篩選 -->
+    <section id="tab-screener" class="panel active">
+      <div class="card">
+        <div class="toolbar">
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <label class="toggle-box" title="金融與營建股因會計特性高負債比，可一鍵排除">
+              <input type="checkbox" id="excludeFinConst" />
+              <span>一鍵排除金融／營建股</span>
+            </label>
+            <select id="marketFilter" style="width:auto;">
+              <option value="ALL">全部市場（上市＋上櫃）</option>
+              <option value="TWSE">僅上市 (TWSE)</option>
+              <option value="TPEx">僅上櫃 (TPEx)</option>
+            </select>
+            <input type="text" id="keywordFilter" placeholder="搜尋代號或名稱..." style="width:180px;" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-sm btn-outline" onclick="applyPreset('leopard')">套用：獵豹安全邊際 (Kn≥8% & 0紅燈)</button>
+            <button class="btn btn-sm btn-outline" onclick="applyPreset('lohas')">套用：樂活悲觀撿便宜</button>
+            <button class="btn btn-sm btn-outline" onclick="resetFilters()">重設全部</button>
+            <button class="btn btn-sm" onclick="exportCSV()">匯出 CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-4">
+          <div><label>最低 Kn (%)</label><input type="number" id="fMinKn" step="0.5" placeholder="例如 8" /></div>
+          <div><label>最低近四季 ROE (%)</label><input type="number" id="fMinRoe" step="1" placeholder="例如 15" /></div>
+          <div><label>最高股價淨值比 P/B</label><input type="number" id="fMaxPb" step="0.1" placeholder="例如 3" /></div>
+          <div><label>紅燈上限（個）</label><input type="number" id="fMaxRed" min="0" max="10" placeholder="例如 0" /></div>
+          <div><label>最高負債比 (%)</label><input type="number" id="fMaxDebt" placeholder="例如 55" /></div>
+          <div><label>最低累計營收 YoY (%)</label><input type="number" id="fMinRev" placeholder="例如 0" /></div>
+          <div>
+            <label>樂活五線譜位階</label>
+            <select id="fLohas">
+              <option value="ALL">不限</option>
+              <option value="CHEAP">悲觀／極度悲觀</option>
+              <option value="FAIR_LOW">合理偏低以下</option>
+              <option value="EXPENSIVE">樂觀／極度樂觀</option>
+            </select>
+          </div>
+          <div>
+            <label>均線站上狀態</label>
+            <select id="fMa">
+              <option value="ALL">不限</option>
+              <option value="ABOVE20">站上 20MA</option>
+              <option value="ABOVE60">站上 60MA</option>
+              <option value="ABOVE_BOTH">同時站上 20MA & 60MA</option>
+              <option value="BELOW60">跌破 60MA</option>
+            </select>
+          </div>
+          <div><label>KD / RSI 篩選（最高 K9）</label><input type="number" id="fMaxK" placeholder="例如 30 (低檔)" /></div>
+          <div><label>最高 RSI(14)</label><input type="number" id="fMaxRsi" placeholder="例如 50" /></div>
+          <div>
+            <label>MACD 狀態</label>
+            <select id="fMacd">
+              <option value="ALL">不限</option>
+              <option value="紅柱多方">紅柱多方</option>
+              <option value="綠柱空方">綠柱空方</option>
+            </select>
+          </div>
+          <div><label>52週高點至少回檔 (%)</label><input type="number" id="fMinDd" placeholder="例如 15 (回檔≥15%)" /></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <strong id="filterSummary">符合條件：0 檔</strong>
+          <span class="meta">點擊任一股票代號可直接進入「個股排雷健檢總表」</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th onclick="sortBy('code')">代號</th>
+                <th onclick="sortBy('name')">名稱 / 市場</th>
+                <th onclick="sortBy('price')">股價</th>
+                <th onclick="sortBy('kn')">Kn (%)</th>
+                <th onclick="sortBy('roe')">ROE (%)</th>
+                <th onclick="sortBy('pb')">P/B</th>
+                <th onclick="sortBy('red')">排雷燈號</th>
+                <th onclick="sortBy('rev_yoy')">累計營收YoY</th>
+                <th onclick="sortBy('lohas_z')">樂活位階</th>
+                <th onclick="sortBy('bias20')">20MA乖離</th>
+                <th onclick="sortBy('k9')">K9 / RSI</th>
+                <th onclick="sortBy('dd52w')">52W回檔</th>
+              </tr>
+            </thead>
+            <tbody id="screenerBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button class="btn btn-sm btn-outline" onclick="changePage(-1)">上一頁</button>
+          <span id="pageInfo">第 1 / 1 頁</span>
+          <button class="btn btn-sm btn-outline" onclick="changePage(1)">下一頁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 模組二：個股排雷健檢總表 -->
+    <section id="tab-checkup" class="panel">
+      <div class="card">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+          <div style="flex:1; min-width:200px;">
+            <label>輸入台股代號（支援全市場約 1,800 檔，例如 2308、6121、2357）</label>
+            <input type="text" id="checkupInput" placeholder="輸入 4 碼股票代號..." />
+          </div>
+          <button class="btn" onclick="loadCheckup()">執行排雷健檢</button>
+          <button class="btn btn-outline" onclick="sendToKn()">帶入 Kn 試算器</button>
+        </div>
+      </div>
+      <div id="checkupContent"></div>
+    </section>
+
+    <!-- 模組三：Kn 估值試算器 -->
+    <section id="tab-kn" class="panel">
+      <div class="card">
+        <h2>獵豹財務長外部股東實質報酬率（Kₙ）與合理價試算</h2>
+        <div class="grid grid-4">
+          <div><label>股價（元）</label><input type="number" id="knPrice" step="0.1" value="1110" oninput="recalcKn()" /></div>
+          <div><label>每股淨值 BVPS（元）</label><input type="number" id="knBvps" step="0.1" value="122.5" oninput="recalcKn()" /></div>
+          <div><label>預估 ROE（%）</label><input type="number" id="knRoe" step="0.1" value="28.1" oninput="recalcKn()" /></div>
+          <div><label>要求報酬率 K（%）</label><input type="number" id="knReqK" step="0.5" value="10" oninput="recalcKn()" /></div>
+        </div>
+        <div class="grid grid-4" style="margin-top:14px;" id="knResultKpis"></div>
+        <div style="margin-top:14px;" id="knScenarioTable"></div>
+      </div>
+    </section>
+
+    <!-- 模組四：雙重自行驗證中心 -->
+    <section id="tab-verify" class="panel">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="toolbar">
+            <h2>1. 基準股公式單元測試</h2>
+            <button class="btn btn-sm btn-outline" onclick="exportVerifyJSON()">匯出驗證報告 JSON</button>
+          </div>
+          <div id="verifyUnitBody"></div>
+        </div>
+        <div class="card">
+          <h2>2. 全市場覆蓋率檢查</h2>
+          <div id="verifyCoverageBody"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>3. 前後期更新異動對比日誌</h2>
+        <div id="verifyDiffBody"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 內建測試基準資料（當尚未跑完 GitHub Actions 或直接本機開啟時自動啟用）
+    const FALLBACK_STOCKS = [
+      { code:"2308", name:"台達電", market:"TWSE", industry:"電子零組件", is_fin_const:false, price:1110, pb:9.06, pe:33.4, bvps:122.5, roe:28.10, kn:3.10, fair_price_10:344.23, fair_price_8:430.28, fcf_ttm:720.5, debt_ratio:54.0, current_ratio:170.98, rev_yoy:36.93, pledge_pct:0.0, red:0, yellow:2, green:7, above_20ma:true, above_60ma:false, bias20:2.4, bias60:-5.1, lohas_zone:"合理偏高", lohas_z:0.85, k9:58.2, d9:52.1, kd_status:"黃金交叉/多方", rsi14:54.3, macd_osc:1.2, macd_status:"紅柱多方", vol_ratio:1.15, dd52w:-18.5 },
+      { code:"6121", name:"新普", market:"TPEx", industry:"電腦週邊", is_fin_const:false, price:288, pb:1.30, pe:9.06, bvps:221.53, roe:16.39, kn:12.61, fair_price_10:363.09, fair_price_8:453.86, fcf_ttm:25.65, debt_ratio:41.37, current_ratio:235.59, rev_yoy:-4.98, pledge_pct:0.0, red:1, yellow:2, green:6, above_20ma:false, above_60ma:false, bias20:-3.2, bias60:-8.4, lohas_zone:"悲觀", lohas_z:-1.45, k9:24.5, d9:28.9, kd_status:"死亡交叉/空方", rsi14:36.8, macd_osc:-1.8, macd_status:"綠柱空方", vol_ratio:0.85, dd52w:-26.4 },
+      { code:"2385", name:"群光", market:"TWSE", industry:"電子零組件", is_fin_const:false, price:103, pb:1.62, pe:11.8, bvps:63.62, roe:13.34, kn:8.23, fair_price_10:84.87, fair_price_8:106.09, fcf_ttm:41.03, debt_ratio:48.51, current_ratio:158.2, rev_yoy:2.15, pledge_pct:0.0, red:0, yellow:1, green:8, above_20ma:true, above_60ma:true, bias20:1.1, bias60:2.8, lohas_zone:"合理偏低", lohas_z:-0.42, k9:48.0, d9:45.0, kd_status:"黃金交叉/多方", rsi14:51.0, macd_osc:0.35, macd_status:"紅柱多方", vol_ratio:0.95, dd52w:-14.2 },
+      { code:"3034", name:"聯詠", market:"TWSE", industry:"半導體", is_fin_const:false, price:439.5, pb:3.58, pe:12.4, bvps:122.76, roe:28.43, kn:7.94, fair_price_10:349.01, fair_price_8:436.26, fcf_ttm:121.7, debt_ratio:33.44, current_ratio:215.4, rev_yoy:4.8, pledge_pct:0.0, red:0, yellow:0, green:9, above_20ma:false, above_60ma:false, bias20:-1.8, bias60:-4.5, lohas_zone:"悲觀", lohas_z:-1.12, k9:28.4, d9:31.2, kd_status:"死亡交叉/空方", rsi14:41.2, macd_osc:-0.9, macd_status:"綠柱空方", vol_ratio:1.05, dd52w:-22.1 },
+      { code:"2357", name:"華碩", market:"TWSE", industry:"電腦週邊", is_fin_const:false, price:512, pb:1.65, pe:11.2, bvps:310.3, roe:20.73, kn:12.56, fair_price_10:643.25, fair_price_8:804.06, fcf_ttm:-1321.0, debt_ratio:64.23, current_ratio:135.0, rev_yoy:18.2, pledge_pct:1.2, red:2, yellow:1, green:6, above_20ma:true, above_60ma:true, bias20:3.5, bias60:6.2, lohas_zone:"樂觀", lohas_z:1.25, k9:74.0, d9:68.0, kd_status:"黃金交叉/多方", rsi14:64.5, macd_osc:2.1, macd_status:"紅柱多方", vol_ratio:1.4, dd52w:-6.5 },
+      { code:"2881", name:"富邦金", market:"TWSE", industry:"金融保險", is_fin_const:true, price:88.5, pb:1.35, pe:9.2, bvps:65.5, roe:14.8, kn:10.96, fair_price_10:96.94, fair_price_8:121.18, fcf_ttm:null, debt_ratio:91.2, current_ratio:null, rev_yoy:12.4, pledge_pct:2.1, red:0, yellow:0, green:5, above_20ma:true, above_60ma:true, bias20:1.5, bias60:4.2, lohas_zone:"合理偏高", lohas_z:0.65, k9:62.0, d9:58.0, kd_status:"黃金交叉/多方", rsi14:57.0, macd_osc:0.4, macd_status:"紅柱多方", vol_ratio:1.0, dd52w:-5.2 },
+      { code:"2542", name:"興富發", market:"TWSE", industry:"建材營造", is_fin_const:true, price:42.5, pb:1.58, pe:10.5, bvps:26.9, roe:13.2, kn:8.35, fair_price_10:35.51, fair_price_8:44.39, fcf_ttm:-45.0, debt_ratio:76.5, current_ratio:145.0, rev_yoy:8.5, pledge_pct:18.0, red:1, yellow:1, green:5, above_20ma:false, above_60ma:false, bias20:-2.1, bias60:-5.0, lohas_zone:"合理偏低", lohas_z:-0.55, k9:35.0, d9:40.0, kd_status:"死亡交叉/空方", rsi14:43.0, macd_osc:-0.3, macd_status:"綠柱空方", vol_ratio:0.75, dd52w:-19.8 }
+    ];
+
+    let allStocks = [];
+    let filteredStocks = [];
+    let sortKey = "kn";
+    let sortAsc = false;
+    let currentPage = 1;
+    const pageSize = 50;
+    let verifyReport = null;
+    let diffReport = null;
+    let activeCheckupStock = null;
+
+    // 分頁切換
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // 監聽篩選輸入
+    ["excludeFinConst","marketFilter","keywordFilter","fMinKn","fMinRoe","fMaxPb","fMaxRed","fMaxDebt","fMinRev","fLohas","fMa","fMaxK","fMaxRsi","fMacd","fMinDd"]
+      .forEach(id => document.getElementById(id).addEventListener("input", () => { currentPage = 1; applyFilters(); }));
+
+    async function initApp() {
+      try {
+        const res = await fetch("data/screener_all.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("no remote data");
+        const js = await res.json();
+        allStocks = js.stocks || [];
+        document.getElementById("headerMeta").textContent = `最後更新：${js.updated_at} ｜ 收錄上市櫃共 ${allStocks.length} 檔`;
+        document.getElementById("dataSourceBadge").textContent = "雲端全市場實時模式";
+      } catch (e) {
+        allStocks = FALLBACK_STOCKS;
+        document.getElementById("headerMeta").textContent = `展示基準模式（部署至 GitHub Pages 執行排程後自動切換 1,800 檔全市場資料）`;
+        document.getElementById("dataSourceBadge").textContent = "本機基準測試模式";
+      }
+
+      try {
+        const vRes = await fetch("data/verification_report.json", { cache: "no-store" });
+        if (vRes.ok) verifyReport = await vRes.json();
+      } catch (e) {}
+
+      try {
+        const dRes = await fetch("data/diff_log.json", { cache: "no-store" });
+        if (dRes.ok) diffReport = await dRes.json();
+      } catch (e) {}
+
+      applyFilters();
+      renderVerifyCenter();
+      recalcKn();
+      document.getElementById("checkupInput").value = "2308";
+      loadCheckup();
+    }
+
+    function numVal(id) {
+      const v = document.getElementById(id).value;
+      return v === "" ? null : parseFloat(v);
+    }
+
+    function applyFilters() {
+      const exFC = document.getElementById("excludeFinConst").checked;
+      const mkt = document.getElementById("marketFilter").value;
+      const kw = document.getElementById("keywordFilter").value.trim().toLowerCase();
+      const minKn = numVal("fMinKn"), minRoe = numVal("fMinRoe"), maxPb = numVal("fMaxPb");
+      const maxRed = numVal("fMaxRed"), maxDebt = numVal("fMaxDebt"), minRev = numVal("fMinRev");
+      const lohas = document.getElementById("fLohas").value;
+      const ma = document.getElementById("fMa").value;
+      const maxK = numVal("fMaxK"), maxRsi = numVal("fMaxRsi"), macd = document.getElementById("fMacd").value;
+      const minDd = numVal("fMinDd");
+
+      filteredStocks = allStocks.filter(s => {
+        if (exFC && s.is_fin_const) return false;
+        if (mkt !== "ALL" && s.market !== mkt) return false;
+        if (kw && !s.code.includes(kw) && !(s.name || "").toLowerCase().includes(kw)) return false;
+        if (minKn !== null && (s.kn === null || s.kn < minKn)) return false;
+        if (minRoe !== null && (s.roe === null || s.roe < minRoe)) return false;
+        if (maxPb !== null && (s.pb === null || s.pb > maxPb)) return false;
+        if (maxRed !== null && s.red > maxRed) return false;
+        if (maxDebt !== null && (s.debt_ratio === null || s.debt_ratio > maxDebt)) return false;
+        if (minRev !== null && (s.rev_yoy === null || s.rev_yoy < minRev)) return false;
+        if (lohas === "CHEAP" && !["悲觀","極度悲觀"].includes(s.lohas_zone)) return false;
+        if (lohas === "FAIR_LOW" && !["悲觀","極度悲觀","合理偏低"].includes(s.lohas_zone)) return false;
+        if (lohas === "EXPENSIVE" && !["樂觀","極度樂觀"].includes(s.lohas_zone)) return false;
+        if (ma === "ABOVE20" && !s.above_20ma) return false;
+        if (ma === "ABOVE60" && !s.above_60ma) return false;
+        if (ma === "ABOVE_BOTH" && !(s.above_20ma && s.above_60ma)) return false;
+        if (ma === "BELOW60" && s.above_60ma !== false) return false;
+        if (maxK !== null && (s.k9 === null || s.k9 > maxK)) return false;
+        if (maxRsi !== null && (s.rsi14 === null || s.rsi14 > maxRsi)) return false;
+        if (macd !== "ALL" && s.macd_status !== macd) return false;
+        if (minDd !== null && (s.dd52w === null || Math.abs(s.dd52w) < minDd)) return false;
+        return true;
+      });
+
+      filteredStocks.sort((a, b) => {
+        const va = a[sortKey] ?? -999999;
+        const vb = b[sortKey] ?? -999999;
+        if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return sortAsc ? va - vb : vb - va;
+      });
+
+      renderTable();
+    }
+
+    function sortBy(key) {
+      if (sortKey === key) sortAsc = !sortAsc;
+      else { sortKey = key; sortAsc = false; }
+      applyFilters();
+    }
+
+    function renderTable() {
+      const total = filteredStocks.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * pageSize;
+      const slice = filteredStocks.slice(start, start + pageSize);
+
+      document.getElementById("filterSummary").textContent = `符合條件：${total} 檔（母體 ${allStocks.length} 檔）`;
+      document.getElementById("pageInfo").textContent = `第 ${currentPage} / ${totalPages} 頁`;
+
+      const tbody = document.getElementById("screenerBody");
+      tbody.innerHTML = slice.map(s => {
+        const fcTag = s.is_fin_const ? `<span class="badge b-na">金融/營建</span>` : "";
+        const knCls = (s.kn ?? 0) >= 8 ? "b-green" : ((s.kn ?? 0) >= 5 ? "b-yellow" : "b-na");
+        const lohasCls = ["悲觀","極度悲觀"].includes(s.lohas_zone) ? "b-green" : (["樂觀","極度樂觀"].includes(s.lohas_zone) ? "b-red" : "b-na");
+        return `<tr>
+          <td><a class="link-btn" onclick="openCheckup('${s.code}')">${s.code}</a></td>
+          <td>${s.name} <span class="meta">${s.market}</span> ${fcTag}</td>
+          <td>${s.price ?? "-"}</td>
+          <td><span class="badge ${knCls}">${s.kn !== null ? s.kn + "%" : "-"}</span></td>
+          <td>${s.roe !== null ? s.roe + "%" : "-"}</td>
+          <td>${s.pb ?? "-"}</td>
+          <td><span class="badge b-red">🔴${s.red}</span> <span class="badge b-yellow">🟡${s.yellow}</span></td>
+          <td>${s.rev_yoy !== null ? s.rev_yoy + "%" : "-"}</td>
+          <td><span class="badge ${lohasCls}">${s.lohas_zone}</span></td>
+          <td>${s.bias20 !== null ? s.bias20 + "%" : "-"}</td>
+          <td>${s.k9 ?? "-"} / ${s.rsi14 ?? "-"}</td>
+          <td>${s.dd52w !== null ? s.dd52w + "%" : "-"}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function changePage(delta) { currentPage = Math.max(1, currentPage + delta); renderTable(); }
+
+    function applyPreset(name) {
+      resetFilters();
+      if (name === "leopard") {
+        document.getElementById("excludeFinConst").checked = true;
+        document.getElementById("fMinKn").value = 8;
+        document.getElementById("fMaxRed").value = 0;
+      } else if (name === "lohas") {
+        document.getElementById("excludeFinConst").checked = true;
+        document.getElementById("fLohas").value = "CHEAP";
+        document.getElementById("fMaxRed").value = 1;
+      }
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById("excludeFinConst").checked = false;
+      document.getElementById("marketFilter").value = "ALL";
+      document.getElementById("keywordFilter").value = "";
+      ["fMinKn","fMinRoe","fMaxPb","fMaxRed","fMaxDebt","fMinRev","fMaxK","fMaxRsi","fMinDd"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("fLohas").value = "ALL";
+      document.getElementById("fMa").value = "ALL";
+      document.getElementById("fMacd").value = "ALL";
+      applyFilters();
+    }
+
+    function exportCSV() {
+      const headers = ["代號","名稱","市場","產業","金融營建","股價","Kn(%)","ROE(%)","P/B","紅燈數","黃燈數","累計營收YoY","樂活位階","20MA乖離","K9","RSI14","52W回檔"];
+      const rows = filteredStocks.map(s => [
+        s.code, s.name, s.market, s.industry, s.is_fin_const ? "是" : "否",
+        s.price, s.kn, s.roe, s.pb, s.red, s.yellow, s.rev_yoy, s.lohas_zone, s.bias20, s.k9, s.rsi14, s.dd52w
+      ]);
+      const csv = "\uFEFF" + [headers, ...rows].map(r => r.join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `leopard_screener_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    function openCheckup(code) {
+      document.getElementById("checkupInput").value = code;
+      document.querySelector('[data-tab="checkup"]').click();
+      loadCheckup();
+    }
+
+    async function loadCheckup() {
+      const code = document.getElementById("checkupInput").value.trim();
+      const box = document.getElementById("checkupContent");
+      if (!code) return;
+
+      let detail = null;
+      try {
+        const res = await fetch(`data/details/${code}.json`, { cache: "no-store" });
+        if (res.ok) detail = await res.json();
+      } catch (e) {}
+
+      if (!detail) {
+        const base = allStocks.find(s => s.code === code);
+        if (!base) {
+          box.innerHTML = `<div class="card">查無代號 <strong>${code}</strong>，請確認是否為上市櫃 4 碼代號。</div>`;
+          return;
+        }
+        detail = {
+          ...base,
+          flags: [
+            { group:"現金流量表", name:"自由現金流與含金量", status: base.fcf_ttm < 0 ? "red" : "green", value: `近四季 FCF ${base.fcf_ttm ?? "N/A"} 億`, reason:"檢視本業現金流入狀況" },
+            { group:"資產負債表", name:"負債比與流動比", status: (base.debt_ratio > 60 && !base.is_fin_const) ? "red" : "green", value: `負債比 ${base.debt_ratio ?? "-"}% / 流動比 ${base.current_ratio ?? "-"}%`, reason:"檢視財務槓桿與償債安全" },
+            { group:"損益與營收", name:"累計營收動能", status: (base.rev_yoy ?? 0) < 0 ? "red" : "green", value: `累計YoY ${base.rev_yoy ?? "-"}%`, reason:"確認本業成長動能" },
+            { group:"公司治理", name:"董監質押率（自動）", status: (base.pledge_pct ?? 0) >= 50 ? "red" : ((base.pledge_pct ?? 0) >= 25 ? "yellow" : "green"), value: `質押 ${base.pledge_pct ?? "-"}%`, reason:"大股東質押風險控管" }
+          ]
+        };
+      }
+
+      activeCheckupStock = detail;
+      const savedNote = localStorage.getItem(`leopard_gov_${code}`) || "";
+      const savedRed = localStorage.getItem(`leopard_gov_red_${code}`) === "1";
+
+      const badgeMap = { green:"🟢 綠燈", yellow:"🟡 黃燈", red:"🔴 紅燈", na:"⚪ N/A" };
+      const clsMap = { green:"b-green", yellow:"b-yellow", red:"b-red", na:"b-na" };
+
+      box.innerHTML = `
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h2 style="margin:0;">${detail.code} ${detail.name} <span class="badge b-blue">${detail.market}</span> ${detail.is_fin_const ? '<span class="badge b-na">金融/營建業</span>' : ''}</h2>
+              <div class="meta">股價 ${detail.price ?? "-"} 元 ｜ P/B ${detail.pb ?? "-"} ｜ 近四季 ROE ${detail.roe ?? "-"}% ｜ Kn <strong>${detail.kn ?? "-"}%</strong> ｜ 樂活五線譜：${detail.lohas_zone}</div>
+            </div>
+            <div>
+              <span class="badge b-red">🔴 紅燈 ${detail.red}</span>
+              <span class="badge b-yellow">🟡 黃燈 ${detail.yellow}</span>
+              <span class="badge b-green">🟢 綠燈 ${detail.green}</span>
+            </div>
+          </div>
+
+          <table>
+            <thead><tr><th>檢驗面向</th><th>項目</th><th>燈號</th><th>實測數據</th><th>判讀說明</th></tr></thead>
+            <tbody>
+              ${(detail.flags || []).map(f => `
+                <tr>
+                  <td>${f.group}</td>
+                  <td>${f.name}</td>
+                  <td><span class="badge ${clsMap[f.status]}">${badgeMap[f.status]}</span></td>
+                  <td>${f.value}</td>
+                  <td style="text-align:left; white-space:normal;">${f.reason}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>公司治理與人為舞弊人工複核（半自動整合）</h3>
+          <div class="notice">
+            快速查核直達：
+            <a class="link-btn" target="_blank" href="https://mops.twse.com.tw/mops/web/t05st01">MOPS 重大訊息</a> ｜
+            <a class="link-btn" target="_blank" href="https://mops.twse.com.tw/mops/web/t05st03">MOPS 公司基本資料與會計師</a> ｜
+            <a class="link-btn" target="_blank" href="https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=${code}">Goodinfo 籌碼與股利</a>
+          </div>
+          <label class="toggle-box" style="margin-bottom:10px;">
+            <input type="checkbox" id="govManualRed" ${savedRed ? "checked" : ""} onchange="saveGovNote('${code}')" />
+            <span>手動標記：發現更換財務長/會計師或關係人交易異常（列為治理紅燈）</span>
+          </label>
+          <textarea id="govManualNote" rows="3" placeholder="記錄 MOPS 查核備註（自動存於本機瀏覽器）..." oninput="saveGovNote('${code}')">${savedNote}</textarea>
+        </div>
+      `;
+    }
+
+    function saveGovNote(code) {
+      localStorage.setItem(`leopard_gov_${code}`, document.getElementById("govManualNote").value);
+      localStorage.setItem(`leopard_gov_red_${code}`, document.getElementById("govManualRed").checked ? "1" : "0");
+    }
+
+    function sendToKn() {
+      if (!activeCheckupStock) return;
+      document.getElementById("knPrice").value = activeCheckupStock.price || 100;
+      document.getElementById("knBvps").value = activeCheckupStock.bvps || 50;
+      document.getElementById("knRoe").value = activeCheckupStock.roe || 15;
+      document.querySelector('[data-tab="kn"]').click();
+      recalcKn();
+    }
+
+    function recalcKn() {
+      const price = parseFloat(document.getElementById("knPrice").value) || 0;
+      const bvps = parseFloat(document.getElementById("knBvps").value) || 0;
+      const roe = parseFloat(document.getElementById("knRoe").value) || 0;
+      const reqK = parseFloat(document.getElementById("knReqK").value) || 10;
+      const pb = bvps > 0 ? price / bvps : 0;
+      const kn = pb > 0 ? roe / pb : 0;
+      const fair = reqK > 0 ? (roe / reqK) * bvps : 0;
+      const diffPct = fair > 0 ? ((price - fair) / fair) * 100 : 0;
+
+      document.getElementById("knResultKpis").innerHTML = `
+        <div class="kpi"><div class="k-label">股價淨值比 (P/B)</div><div class="k-val">${pb.toFixed(2)} 倍</div></div>
+        <div class="kpi"><div class="k-label">外部股東實質報酬率 (Kn)</div><div class="k-val" style="color:${kn >= 8 ? '#4ade80' : '#facc15'}">${kn.toFixed(2)}%</div></div>
+        <div class="kpi"><div class="k-label">目標 K=${reqK}% 合理價</div><div class="k-val">${fair.toFixed(2)} 元</div></div>
+        <div class="kpi"><div class="k-label">現價折溢價</div><div class="k-val" style="color:${diffPct <= 0 ? '#4ade80' : '#f87171'}">${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%</div></div>
+      `;
+
+      const scenarios = [
+        { label:"嚴格安全邊際 (K=10%)", k:10 },
+        { label:"一般安全邊際 (K=8%)", k:8 },
+        { label:"成長股放寬 (K=5%)", k:5 }
+      ];
+      document.getElementById("knScenarioTable").innerHTML = `
+        <table>
+          <thead><tr><th>估值情境</th><th>要求報酬率 K</th><th>推算合理價</th><th>與現價比較</th></tr></thead>
+          <tbody>
+            ${scenarios.map(sc => {
+              const fp = (roe / sc.k) * bvps;
+              const gap = fp > 0 ? ((price - fp) / fp * 100).toFixed(1) : "-";
+              return `<tr><td>${sc.label}</td><td>${sc.k}%</td><td><strong>${fp.toFixed(2)} 元</strong></td><td>${gap > 0 ? '+' + gap : gap}%</td></tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderVerifyCenter() {
+      const unitBox = document.getElementById("verifyUnitBody");
+      const covBox = document.getElementById("verifyCoverageBody");
+      const diffBox = document.getElementById("verifyDiffBody");
+
+      if (verifyReport) {
+        unitBox.innerHTML = `<div class="notice">驗證時間：${verifyReport.verified_at} ｜ 結果：<strong>${verifyReport.passed_count}/${verifyReport.total_tests} 通過 (${verifyReport.overall_status})</strong></div>` +
+          `<table><thead><tr><th>編號</th><th>測試項目</th><th>結果</th><th>實測值</th></tr></thead><tbody>` +
+          verifyReport.unit_tests.map(t => `<tr><td>${t.id}</td><td style="text-align:left;">${t.title}</td><td><span class="badge ${t.status==='PASS'?'b-green':'b-red'}">${t.status}</span></td><td>${t.actual}</td></tr>`).join("") +
+          `</tbody></table>`;
+
+        const c = verifyReport.market_coverage || {};
+        covBox.innerHTML = c.available ? `
+          <div class="grid grid-2">
+            <div class="kpi"><div class="k-label">收錄總檔數</div><div class="k-val">${c.total_stocks} 檔</div></div>
+            <div class="kpi"><div class="k-label">上市 / 上櫃</div><div class="k-val">${c.twse_count} / ${c.tpex_count}</div></div>
+            <div class="kpi"><div class="k-label">金融/營建標記數</div><div class="k-val">${c.fin_const_count} 檔</div></div>
+            <div class="kpi"><div class="k-label">Kn 覆蓋率 / 樂活覆蓋率</div><div class="k-val">${c.kn_coverage_pct}% / ${c.lohas_coverage_pct}%</div></div>
+          </div>` : `<div class="notice">${c.note || "尚無全市場覆蓋率數據"}</div>`;
+      } else {
+        unitBox.innerHTML = `<div class="notice">請部署並執行 GitHub Actions（或本機執行 <code>python scripts/verify_system.py</code>）以產出最新驗證報告。</div>`;
+        covBox.innerHTML = `<div class="notice">目前為本機展示模式（${allStocks.length} 檔測試資料）。</div>`;
+      }
+
+      if (diffReport && diffReport.changes && diffReport.changes.length) {
+        diffBox.innerHTML = `<div class="meta" style="margin-bottom:8px;">比對區間：${diffReport.prev_snapshot_at} → ${diffReport.curr_snapshot_at}（共 ${diffReport.total_changes} 筆異動）</div>` +
+          `<table><thead><tr><th>代號</th><th>名稱</th><th>異動類型</th><th>前期</th><th>本期</th><th>說明</th></tr></thead><tbody>` +
+          diffReport.changes.map(ch => `<tr><td><a class="link-btn" onclick="openCheckup('${ch.code}')">${ch.code}</a></td><td>${ch.name}</td><td>${ch.type}</td><td>${ch.before}</td><td>${ch.after}</td><td style="text-align:left;">${ch.note}</td></tr>`).join("") +
+          `</tbody></table>`;
+      } else {
+        diffBox.innerHTML = `<div class="notice">目前尚無前後期異動紀錄（需至少執行兩次排程快照後自動顯示燈號與 Kn 變化）。</div>`;
+      }
+    }
+
+    function exportVerifyJSON() {
+      const payload = { verifyReport, diffReport, exported_at: new Date().toISOString() };
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+      a.download = `leopard_verification_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
