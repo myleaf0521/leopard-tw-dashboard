@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-31 07:39",
+  "verified_at": "2026-12-31 08:02",
   "overall_status": "PASS",
   "passed_count": 6,
   "total_tests": 6,
@@ -55,13 +55,13 @@
   ],
   "market_coverage": {
     "available": true,
-    "updated_at": "2026-12-31 07:39",
-    "total_stocks": 1096,
+    "updated_at": "2026-12-31 08:02",
+    "total_stocks": 2002,
     "twse_count": 1096,
-    "tpex_count": 0,
-    "fin_const_count": 108,
-    "kn_coverage_pct": 18.7,
-    "lohas_coverage_pct": 99.4,
-    "kn_ge8_zero_red_non_fc": 19
+    "tpex_count": 906,
+    "fin_const_count": 175,
+    "kn_coverage_pct": 16.2,
+    "lohas_coverage_pct": 99.5,
+    "kn_ge8_zero_red_non_fc": 30
   }
 }
