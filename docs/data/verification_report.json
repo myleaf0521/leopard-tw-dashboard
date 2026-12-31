@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-31 05:11",
+  "verified_at": "2026-12-31 06:56",
   "overall_status": "PASS",
   "passed_count": 6,
   "total_tests": 6,
@@ -54,7 +54,14 @@
     }
   ],
   "market_coverage": {
-    "available": false,
-    "note": "尚未產出全市場 screener_all.json"
+    "available": true,
+    "updated_at": "2026-12-31 06:56",
+    "total_stocks": 1096,
+    "twse_count": 1096,
+    "tpex_count": 0,
+    "fin_const_count": 108,
+    "kn_coverage_pct": 10.9,
+    "lohas_coverage_pct": 99.4,
+    "kn_ge8_zero_red_non_fc": 8
   }
 }
