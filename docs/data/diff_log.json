@@ -1,7 +1,638 @@
 {
-  "generated_at": "2026-12-31 08:22",
-  "prev_snapshot_at": "2026-12-31 08:02",
-  "curr_snapshot_at": "2026-12-31 08:22",
-  "total_changes": 0,
-  "changes": []
+  "generated_at": "2026-12-31 15:26",
+  "prev_snapshot_at": "2026-12-31 08:22",
+  "curr_snapshot_at": "2026-12-31 15:26",
+  "total_changes": 70,
+  "changes": [
+    {
+      "code": "2401",
+      "name": "凌陽",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2405",
+      "name": "輔信",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2406",
+      "name": "國碩",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2408",
+      "name": "南亞科",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2409",
+      "name": "友達",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 4",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2414",
+      "name": "精技",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2415",
+      "name": "錩新",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2417",
+      "name": "圓剛",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2419",
+      "name": "仲琦",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2424",
+      "name": "隴華",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2425",
+      "name": "承啟",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2429",
+      "name": "銘旺科",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2430",
+      "name": "燦坤",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2431",
+      "name": "聯昌",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2432",
+      "name": "倚天酷碁-創",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2433",
+      "name": "互盛電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2434",
+      "name": "統懋",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2436",
+      "name": "偉詮電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2438",
+      "name": "翔耀",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2440",
+      "name": "太空梭",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2442",
+      "name": "新美齊",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2453",
+      "name": "凌群",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2457",
+      "name": "飛宏",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2460",
+      "name": "建通",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2461",
+      "name": "光群雷",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2462",
+      "name": "良得電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 3 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2464",
+      "name": "盟立",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2465",
+      "name": "麗臺",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2466",
+      "name": "冠西電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 4",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2468",
+      "name": "華經",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2474",
+      "name": "可成",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 4",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2480",
+      "name": "敦陽科",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2482",
+      "name": "連宇",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2483",
+      "name": "百容",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2485",
+      "name": "兆赫",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2486",
+      "name": "一詮",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2489",
+      "name": "瑞軒",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2491",
+      "name": "吉祥全",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2495",
+      "name": "普安",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2496",
+      "name": "卓越",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2498",
+      "name": "宏達電",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2505",
+      "name": "國揚",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2506",
+      "name": "太設",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2509",
+      "name": "全坤建",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2511",
+      "name": "太子",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2515",
+      "name": "中工",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2516",
+      "name": "新建",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2524",
+      "name": "京城",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2527",
+      "name": "宏璟",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2528",
+      "name": "皇普",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2530",
+      "name": "華建",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2534",
+      "name": "宏盛",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2537",
+      "name": "聯上發",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 3 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2538",
+      "name": "基泰",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2540",
+      "name": "愛山林",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2543",
+      "name": "皇昌",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2545",
+      "name": "皇翔",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2547",
+      "name": "日勝生",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2607",
+      "name": "榮運",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2610",
+      "name": "華航",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2611",
+      "name": "志信",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2612",
+      "name": "中航",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2613",
+      "name": "中櫃",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2614",
+      "name": "東森",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2616",
+      "name": "山隆",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2617",
+      "name": "台航",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 1",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2630",
+      "name": "亞航",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 1",
+      "after": "紅燈 2 / 黃燈 2",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2633",
+      "name": "台灣高鐵",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 2 / 黃燈 0",
+      "note": "惡化（新增紅燈）"
+    },
+    {
+      "code": "2634",
+      "name": "漢翔",
+      "type": "排雷燈號異動",
+      "severity": "high",
+      "before": "紅燈 0 / 黃燈 0",
+      "after": "紅燈 1 / 黃燈 3",
+      "note": "惡化（新增紅燈）"
+    }
+  ]
 }
