@@ -1,0 +1,60 @@
+{
+  "verified_at": "2026-12-31 05:11",
+  "overall_status": "PASS",
+  "passed_count": 6,
+  "total_tests": 6,
+  "unit_tests": [
+    {
+      "id": "UT-01",
+      "title": "基準股 2308 台達電 Kn 公式驗證",
+      "status": "PASS",
+      "expected": "3.10%",
+      "actual": "3.1%",
+      "detail": "PB=9.06, ROE=28.10%"
+    },
+    {
+      "id": "UT-02",
+      "title": "基準股 2308 台達電 K=10% 合理價",
+      "status": "PASS",
+      "expected": "344.23 元",
+      "actual": "344.23 元",
+      "detail": "公式 (ROE/K)*BVPS"
+    },
+    {
+      "id": "UT-03",
+      "title": "基準股 6121 新普 Kn 與排雷燈號",
+      "status": "PASS",
+      "expected": "Kn=12.61%, 紅燈=1, 黃燈>=2",
+      "actual": "Kn=12.61%, 紅燈=1, 黃燈=2",
+      "detail": "驗證營收紅燈與自由現金流連兩季微負黃燈"
+    },
+    {
+      "id": "UT-04",
+      "title": "地雷反例（有獲利無現金）紅燈攔截",
+      "status": "PASS",
+      "expected": "紅燈 >= 2 (含金量+股利覆蓋)",
+      "actual": "紅燈=2",
+      "detail": "確認高 Kn 但現金流為負會被強制紅燈攔截"
+    },
+    {
+      "id": "UT-05",
+      "title": "樂活五線譜線性回歸與區間判定",
+      "status": "PASS",
+      "expected": "極度悲觀 (Z <= -2.0)",
+      "actual": "極度悲觀 (Z=-3.07)",
+      "detail": "300日線性回歸標準差驗證"
+    },
+    {
+      "id": "UT-06",
+      "title": "金融/營建高負債比旗標區隔",
+      "status": "PASS",
+      "expected": "一般業紅燈 / 金融營建綠燈",
+      "actual": "一般業紅燈=1 / 金融營建紅燈=0",
+      "detail": "避免金融股因會計特性誤判"
+    }
+  ],
+  "market_coverage": {
+    "available": false,
+    "note": "尚未產出全市場 screener_all.json"
+  }
+}
